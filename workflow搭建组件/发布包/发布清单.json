@@ -1,5 +1,5 @@
 {
- "version": "1.6.1",
+ "version": "1.7.0",
  "skills": [
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-align-state/SKILL.md",
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md",
@@ -199,11 +199,11 @@
   },
   {
    "path": "设计记录.md",
-   "sha256": "310e7b4fada6396ad63bbb7f831ff5b8be68cb617cc8f8ee15de22750ee26a90"
+   "sha256": "0c7a5b6fdd1d30b4bcb19d33441516c9219dcc6d6054cbcab4d5ea054ad032c7"
   },
   {
    "path": "阶段控制约定.md",
-   "sha256": "f9d49da985d6ce51bf0f0a427cc7f2b5631dbf8c5ed489b70a942b4cec6c5f64"
+   "sha256": "8d2f4eaf762ecd9a21704436cb4bc047a2d3a7823cb65085d8acaee02eb49aa2"
   },
   {
    "path": "流程外工作约定.md",
@@ -211,7 +211,7 @@
   },
   {
    "path": "宿主接入约定.md",
-   "sha256": "e4a5f36732c625a2e03ab5a77b4615a014e6b1d0f90b1144bdfb8855b53c1151"
+   "sha256": "8f975eb94bc4be1179c111d0d8f131372730bfde2918ce80663b32c1ba3e4183"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/状态样稿/任务成果/任务列表.md",

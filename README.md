@@ -1,8 +1,8 @@
 # 论文阅读与积累工作流
 
-当前版本：**1.6.1**。支持 Codex＋GPT 与原宿主，共用业务规则；第四阶段优先绘制模型逐层输入输出架构图；状态按「现在／每篇／历史」分层，论文增多时对齐读取量不随之增长；日常保存按改动大小分档，只改状态时一批写完；补习和复现有统一的流程外规则，复现有一份 Skill；组件库笔记 Skill 独立于工作流，随发布包一起安装。
+当前版本：**1.7.0**。可在 Claude Code、Codex 等多个宿主使用，共用同一套规则和数据，安装脚本一次写入多个宿主；第四阶段优先绘制模型逐层输入输出架构图；状态按「现在／每篇／历史」分层，论文增多时对齐读取量不随之增长；日常保存按改动大小分档，只改状态时一批写完；补习和复现有统一的流程外规则，复现有一份 Skill；组件库笔记 Skill 独立于工作流，随发布包一起安装。
 
-可在 Codex 和 DeepSeek Harness 使用的八阶段、十份业务 Skill，另有复现和组件库笔记两份阶段外 Skill：从研究方向与选文开始，支持场景解释、原文陪读、个人判断、技术笔记、写作素材和关系图。多数论文可以止于筛读，无需每篇完成全部阶段。
+八阶段、十份业务 Skill，另有复现和组件库笔记两份阶段外 Skill：从研究方向与选文开始，支持场景解释、原文陪读、个人判断、技术笔记、写作素材和关系图。多数论文可以止于筛读，无需每篇完成全部阶段。
 
 使用时查看 [工作流使用指南](工作流使用指南.md)：列出各阶段的调用与开始命令，附暂停、续读话术。每个阶段完成后停止等待，下一阶段由用户明确调用对应 Skill 并下令开始。
 
@@ -10,7 +10,7 @@
 
 | 工具 | 用途 |
 |---|---|
-| GPT＋Codex／其他已配置宿主 | 对话与执行业务 Skill，保存和恢复任务 |
+| 已接入的宿主（Claude Code、Codex 等）及其模型 | 对话与执行业务 Skill，保存和恢复任务 |
 | Undermind MCP | 实际找文、补搜、参考文献与引文追踪 |
 | Zotero CLI＋Skill | 定位已有论文与译稿，保存选文记录、三笔记和分类 |
 | 本地 MinerU CLI＋Skill | 按页解析 PDF、保存定位并导出原图供核对 |
@@ -22,16 +22,16 @@
 
 ## 安装业务 Skill
 
-需要 Python 3.10+。Codex 使用 `--target codex`；不带该选项时保持原 DSH 安装方式。已通过 Skillshare 共享技能时，用 `--skills-dir` 指向其实际源；先备份并查看安装计划，替换时保留自动备份。
+需要 Python 3.10+。`--target shared` 把规则装到所有宿主共用的位置；不带该选项时保持原 DSH 安装方式，`--target codex` 是 shared 的旧名，仍可使用。`--skills-dir` 可以写多次，一次给多个宿主的 skills 目录写入口；用 Skillshare 共享技能时，把它的源也列进去。先备份并查看安装计划，替换时保留自动备份。
 
 ```powershell
 python workflow搭建组件/发布工具/install.py --check
-python workflow搭建组件/发布工具/install.py --target codex
+python workflow搭建组件/发布工具/install.py --target shared --skills-dir ~/.claude/skills --skills-dir ~/.agents/skills
 ```
 
 已有同名 `paper-*` 入口时脚本会停止。确认替换后可加 `--replace`，旧入口会自动备份；任何已读论文、笔记或任务状态均不在替换范围。
 
-Codex 安装将完整规则复制到用户目录下 `.config/paper-workflow/releases/1.6.1/`，在 `.agents/skills/` 创建十二份发现入口；可用 `--runtime-home`、`--skills-dir` 指定位置。DSH 默认仍安装到 `.dsh/integrations/paper-workflow/`。使用 Skillshare 时安装到已配置的源，再执行其技能同步。工具运行时、MCP 和账户连接单独配置，首次使用见 [宿主接入约定](workflow搭建组件/发布包/宿主接入约定.md)。
+shared 安装将完整规则复制到用户目录下 `.config/paper-workflow/releases/1.7.0/`，在每个 `--skills-dir`（不写时为 `.agents/skills/`）创建十二份发现入口；解析后指向同一位置的目录只写一次。可用 `--runtime-home` 指定规则位置。DSH 默认仍安装到 `.dsh/integrations/paper-workflow/`。工具运行时、MCP 和账户连接在每个宿主单独配置，首次使用见 [宿主接入约定](workflow搭建组件/发布包/宿主接入约定.md)。
 
 ## 从空白开始
 
@@ -41,7 +41,7 @@ Codex 安装将完整规则复制到用户目录下 `.config/paper-workflow/rele
 python workflow搭建组件/发布工具/init_workspace.py --workspace ./本地数据/论文工作区 --vault ./本地数据/论文知识库
 ```
 
-脚本只创建空状态，已有状态文件会触发停止。用 Obsidian 打开新库，再在 Codex 项目或其他已配置宿主中选择新工作区并新建会话，输入：
+脚本只创建空状态，已有状态文件会触发停止。用 Obsidian 打开新库，再在已接入的宿主中打开新工作区并新建会话，输入：
 
 > 调用 paper-align-state，开始第一阶段。先和我对齐这次的研究目标，完成后等待我的命令。
 

@@ -67,13 +67,21 @@ def main():
         subprocess.run(command+['--replace'],check=True,capture_output=True)
         replaced=json.loads((dsh/'integrations/paper-workflow/installation.json').read_text(encoding='utf-8'))
         assert all(Path(x['previous']).read_bytes()==entries[x['entry']] for x in replaced['entries'])
-        # Codex and junction/shared discovery sources must use an independent runtime.
-        runtime=root/'codex-runtime'
-        source=root/'shared-skills'
-        command=[sys.executable,str(scripts/'install.py'),'--target','codex','--skills-dir',str(source),'--runtime-home',str(runtime)]
+        # Shared installs serve any host from one runtime; one run writes several hosts' discovery directories.
+        runtime=root/'shared-runtime'
+        source=root/'host-a'/'skills'
+        other=root/'host-b'/'skills'
+        repeated=root/'host-b'/'..'/'host-b'/'skills'
+        command=[sys.executable,str(scripts/'install.py'),'--target','shared','--runtime-home',str(runtime),
+                 '--skills-dir',str(source),'--skills-dir',str(other),'--skills-dir',str(repeated)]
         subprocess.run(command,check=True,capture_output=True)
         codex=json.loads((runtime/'installation.json').read_text(encoding='utf-8'))
-        assert codex['target']=='codex' and len(codex['entries'])==12
+        assert codex['target']=='shared' and len(codex['discovery'])==3
+        # A directory that resolves to an already listed one is written once and reported as shared.
+        assert len(codex['entries'])==24 and len(codex['shared'])==12
+        assert all(Path(x['entry']).parent.parent.resolve()==other.resolve() for x in codex['shared'])
+        names=[Path(p).parent.name for p in manifest['skills']+manifest['side_skills']]
+        assert all((source/n/'SKILL.md').read_bytes()==(other/n/'SKILL.md').read_bytes() for n in names)
         verify(Path(codex['release']))
         before_entries={x['entry']:Path(x['entry']).read_bytes() for x in codex['entries']}
         assert all(str(runtime).replace('\\','/') in Path(x).read_text(encoding='utf-8') for x in before_entries)
@@ -88,6 +96,10 @@ def main():
             name=Path(x['entry']).parent.name
             text=Path(x['entry']).read_text(encoding='utf-8')
             assert ('不属于八个阶段' in text)==(name in side) and ('下令开始后才启动业务阶段' in text)==(name not in side),name
+        # Host access is host-neutral: shared rules first, host tool names only as examples.
+        host_rules=(PACKAGE/'宿主接入约定.md').read_text(encoding='utf-8')
+        assert '## 任何宿主都一样' in host_rules and '## 第一次接入检查' in host_rules and '--skills-dir' in host_rules
+        assert '## Codex' not in host_rules and 'Claude Code' in host_rules
         stage_rules=(PACKAGE/'阶段控制约定.md').read_text(encoding='utf-8')
         assert '流程外工作约定.md' in stage_rules and '组件库独立于工作流' in stage_rules
         assert '| 补习记录 |' in (PACKAGE/'workflow搭建组件/01-对齐当前状态/临时成果约定.md').read_text(encoding='utf-8')
@@ -112,7 +124,7 @@ def main():
         assert (workspace/'日志').is_dir() and (workspace/'归档记录').is_dir()
         assert subprocess.run(init,capture_output=True).returncode!=0
         assert all(hashlib.sha256(p.read_bytes()).hexdigest()==h for p,h in before.items())
-    print(f'Passed: {len(manifest["files"])} hashes and local links; DSH/Codex install of 12 entries (2 side skills), conflict protection, backup/replace, empty workspace, no overwrite.')
+    print(f'Passed: {len(manifest["files"])} hashes and local links; DSH install of 12 entries (2 side skills), shared install into 2 hosts with a repeated directory written once, conflict protection, backup/replace, empty workspace, no overwrite.')
 
 if __name__=='__main__':
     main()
