@@ -1,5 +1,5 @@
 {
- "version": "1.7.0",
+ "version": "1.8.0",
  "skills": [
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-align-state/SKILL.md",
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md",
@@ -19,15 +19,15 @@
  "files": [
   {
    "path": "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-align-state/SKILL.md",
-   "sha256": "fbe54294279580d80401717ade02d07777896e08b934af20439fc5046dfb4a85"
+   "sha256": "7387e84b556486811c6c6d3350fc99936efcc058b71b1db5ae8084fcc051ab66"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md",
-   "sha256": "f67549329a95b80870c31fb974215d93ff505f1accc4a5016ed3879819d3d4c3"
+   "sha256": "d036fa2816bd6d3f6b97ddeffe29a16ea9247212cbd80f532aa05992ec5b4043"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/临时成果约定.md",
-   "sha256": "2f0a9bc7e8146761da51bd899468f0ae4dcb61ee26f356e254b90514a4b02e9a"
+   "sha256": "1139df2e9f68cdd019b02c5f44b46574ba5243e7443eb31225e9b0709d3aaf15"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/状态样稿/任务成果/示例任务/文献/示例论文/关系候选.md",
@@ -71,11 +71,11 @@
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/状态约定.md",
-   "sha256": "80fbd58eceb486e357f62d487a634289c2f52b17d5b112afb99c6982977c233d"
+   "sha256": "76c8ad281e4224706e7ffcc6640c04b756005595fa31fd3edc16d42af5ba31ad"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/行为规则约定.md",
-   "sha256": "96cf71b5113963734f409e5567276a831186bec4fb41bfb189b4d7623dafb47d"
+   "sha256": "b88091dde9a8acbcbf2ff1a64b6cefdd06500ff2a0268a08be9f29127737848b"
   },
   {
    "path": "workflow搭建组件/02-找论文并分层/Skill草稿/paper-find-screen/SKILL.md",
@@ -203,7 +203,7 @@
   },
   {
    "path": "阶段控制约定.md",
-   "sha256": "8d2f4eaf762ecd9a21704436cb4bc047a2d3a7823cb65085d8acaee02eb49aa2"
+   "sha256": "831e23ecb9a31eb77b11b649390abdec9a68d99d1a3f4414a71bb089ea0598e3"
   },
   {
    "path": "流程外工作约定.md",
