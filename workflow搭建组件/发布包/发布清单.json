@@ -1,5 +1,5 @@
 {
- "version": "1.9.0",
+ "version": "1.9.1",
  "skills": [
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-align-state/SKILL.md",
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md",
@@ -31,7 +31,11 @@
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/状态样稿/任务成果/示例任务/文献/示例论文/关系候选.md",
-   "sha256": "06128650c05b5706695802f4e7f7d28de252c7fe3eb2e244ff8a86d3ce467bdc"
+   "sha256": "334bdc7d85d8643884be06c471ce05c9526a502209c7cf641113ae337cb2a6e5"
+  },
+  {
+   "path": "workflow搭建组件/01-对齐当前状态/状态样稿/任务成果/示例任务/文献/示例论文/关系图示例.canvas",
+   "sha256": "fae3cab6a313a30909dcea21c7384d9c29f83a66bf80aa6e2db9e36665e5c46b"
   },
   {
    "path": "workflow搭建组件/01-对齐当前状态/状态样稿/任务成果/示例任务/文献/示例论文/写作范例.md",
@@ -151,7 +155,7 @@
   },
   {
    "path": "workflow搭建组件/06-分类，积累写作范例/共享约定.md",
-   "sha256": "8b8c9e067ee5cd6101fd40fd3ad0cd3b26a2229f1e133be4b1f80bbd776f33d3"
+   "sha256": "ee9f751f906cec09191870301878a858b9f5fcb5ac9ad2bcbeb3967e1a52c4e7"
   },
   {
    "path": "workflow搭建组件/06-分类，积累写作范例/内容分类约定.md",
@@ -159,7 +163,7 @@
   },
   {
    "path": "workflow搭建组件/06-分类，积累写作范例/写作范例约定.md",
-   "sha256": "8b7fea41d219689449e9e19415957baa3f6e8c491ac07fa35ffd25380f67aff4"
+   "sha256": "ff5b67a13df3f3576b0ee2cef4d55b45c07d04bb88e3b9f882ca2ad37dd253aa"
   },
   {
    "path": "workflow搭建组件/07-留一句写作参考/Skill草稿/paper-keep-writing-reference/SKILL.md",
@@ -171,11 +175,11 @@
   },
   {
    "path": "workflow搭建组件/08-归档与关系图/Skill草稿/paper-archive/SKILL.md",
-   "sha256": "acf97d8e6e8abccce8011b7bff9fb5ecf85b7637211c68e1251da6b189fd8f7c"
+   "sha256": "9a6655a6f6d02536ffb7d189dd544a862c6d428b8e267ab8b6c1a0202a1e9a04"
   },
   {
    "path": "workflow搭建组件/08-归档与关系图/归档约定.md",
-   "sha256": "92c22bcc584f621041949040bc97eba7d2ef581e3919d7579f6d6228eec89ce5"
+   "sha256": "e4cef76ebbed1236636ef66a626b0671702cea8a5c3b7c4fb485dfbc8d74d648"
   },
   {
    "path": "workflow搭建组件/08-归档与关系图/选文记录约定.md",

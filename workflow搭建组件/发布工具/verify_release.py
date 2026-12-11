@@ -25,8 +25,28 @@ def verify_drawio(path):
                 assert cell.get('source') in cells and cell.get('target') in cells,(path,'missing connector terminal')
                 assert cell.find('mxGeometry') is not None,(path,'missing edge geometry')
 
+def verify_canvas(path):
+    # JSON Canvas 1.0: unique IDs, edges between existing nodes, valid ends; samples use text nodes, never real file links.
+    data=json.loads(path.read_text(encoding='utf-8'))
+    nodes={n['id']:n for n in data['nodes']}
+    edges=data.get('edges',[])
+    ids=[n['id'] for n in data['nodes']]+[e['id'] for e in edges]
+    assert len(ids)==len(set(ids)),(path,'duplicate IDs')
+    for n in nodes.values():
+        assert all(isinstance(n.get(k),int) for k in ('x','y','width','height')),(path,'node geometry',n['id'])
+    for e in edges:
+        assert e['fromNode'] in nodes and e['toNode'] in nodes,(path,'missing edge endpoint',e['id'])
+        ends=(e.get('fromEnd','none'),e.get('toEnd','arrow'))
+        # Similarity edges have no direction; lineage edges point only at the later work.
+        similar=e.get('label','').startswith(('方法相似','问题相似'))
+        assert ends==(('none','none') if similar else ('none','arrow')),(path,'edge ends',e['id'])
+    assert all(n['type'] in ('text','group') for n in nodes.values()),(path,'sample must not link real files')
+    assert '演示' in path.read_text(encoding='utf-8'),(path,'sample must say it is a demo')
+
 def main():
     manifest=verify()
+    archive=(PACKAGE/'workflow搭建组件/08-归档与关系图/归档约定.md').read_text(encoding='utf-8')
+    assert all(s in archive for s in ('关系图/方法沿革.canvas','关系图/问题与方法相似.canvas','论文写作/写作范例/','「无写作范例」','「无关系」'))
     declared={(PACKAGE/item['path']).resolve() for item in manifest['files']}
     for item in manifest['files']:
         path=PACKAGE/item['path']
@@ -40,6 +60,9 @@ def main():
         assert not re.search(r'\b[A-Za-z]:[\\/]|@gmail|sk-[A-Za-z0-9]{12,}',text),path
         if path.suffix=='.drawio':
             verify_drawio(path)
+            continue
+        if path.suffix=='.canvas':
+            verify_canvas(path)
             continue
         # The package uses Markdown inline links, with snippets fenced out.
         plain=re.sub(r'```.*?```','',text,flags=re.S)

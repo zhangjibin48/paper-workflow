@@ -1,0 +1,14 @@
+{
+	"nodes":[
+		{"id":"demo-note","type":"text","x":-40,"y":-260,"width":760,"height":150,"color":"4","text":"**演示样稿（虚构）**：只演示节点和边的写法，所有论文与依据都是虚构的。\n正式图在 Obsidian 库根目录：`关系图/方法沿革.canvas`、`关系图/问题与方法相似.canvas`，两种图分开存。\n正式图的论文是文件节点，指向 `文献导航/<Zotero 条目 key>.md`；样稿用文字节点代替，不链接真实文献。"},
+		{"id":"demo-paper-a","type":"text","x":-40,"y":0,"width":220,"height":90,"text":"示例论文 A（DEMO-PAPER-A）\n正式图里是文件节点"},
+		{"id":"demo-paper-b","type":"text","x":260,"y":0,"width":220,"height":90,"text":"示例论文 B（DEMO-PAPER-B）\n正式图里是文件节点"},
+		{"id":"demo-paper-c","type":"text","x":560,"y":0,"width":220,"height":90,"text":"示例论文 C（DEMO-PAPER-C）\n正式图里是文件节点"},
+		{"id":"demo-evidence-1","type":"text","x":-40,"y":170,"width":400,"height":170,"color":"5","text":"依据说明卡 DEMO-REL-1（虚构）\n类型：发展，A → B\n依据：B 某节写明在 A 的方法上改进（虚构位置）\n判断来源：演示\n核对状态：演示，不进入正式图\n属于：方法沿革图"},
+		{"id":"demo-evidence-2","type":"text","x":400,"y":170,"width":380,"height":170,"color":"5","text":"依据说明卡 DEMO-REL-2（虚构）\n类型：方法相似，B — C\n共同机制与关键差别：待真实阅读填写\n判断来源：演示\n核对状态：演示，不进入正式图\n属于：问题与方法相似图"}
+	],
+	"edges":[
+		{"id":"demo-edge-rel-1","fromNode":"demo-paper-a","fromSide":"right","fromEnd":"none","toNode":"demo-paper-b","toSide":"left","toEnd":"arrow","label":"发展｜DEMO-REL-1"},
+		{"id":"demo-edge-rel-2","fromNode":"demo-paper-b","fromSide":"right","fromEnd":"none","toNode":"demo-paper-c","toSide":"left","toEnd":"none","label":"方法相似｜DEMO-REL-2"}
+	]
+}
