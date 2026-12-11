@@ -56,7 +56,7 @@ def main():
         command=[sys.executable,str(scripts/'install.py'),'--dsh-home',str(dsh)]
         subprocess.run(command,check=True,capture_output=True)
         receipt=json.loads((dsh/'integrations/paper-workflow/installation.json').read_text(encoding='utf-8'))
-        assert len(receipt['entries'])==10
+        assert len(receipt['entries'])==12
         release=Path(receipt['release'])
         verify(release)
         for item in manifest['files']:
@@ -67,6 +67,33 @@ def main():
         subprocess.run(command+['--replace'],check=True,capture_output=True)
         replaced=json.loads((dsh/'integrations/paper-workflow/installation.json').read_text(encoding='utf-8'))
         assert all(Path(x['previous']).read_bytes()==entries[x['entry']] for x in replaced['entries'])
+        # Codex and junction/shared discovery sources must use an independent runtime.
+        runtime=root/'codex-runtime'
+        source=root/'shared-skills'
+        command=[sys.executable,str(scripts/'install.py'),'--target','codex','--skills-dir',str(source),'--runtime-home',str(runtime)]
+        subprocess.run(command,check=True,capture_output=True)
+        codex=json.loads((runtime/'installation.json').read_text(encoding='utf-8'))
+        assert codex['target']=='codex' and len(codex['entries'])==12
+        verify(Path(codex['release']))
+        before_entries={x['entry']:Path(x['entry']).read_bytes() for x in codex['entries']}
+        assert all(str(runtime).replace('\\','/') in Path(x).read_text(encoding='utf-8') for x in before_entries)
+        assert subprocess.run(command,capture_output=True).returncode!=0
+        subprocess.run(command+['--replace'],check=True,capture_output=True)
+        codex=json.loads((runtime/'installation.json').read_text(encoding='utf-8'))
+        assert all(Path(x['previous']).read_bytes()==before_entries[x['entry']] for x in codex['entries'])
+        # Side skills are not stages: their entries defer to each skill's own rules instead of the stage gate.
+        side={Path(p).parent.name for p in manifest['side_skills']}
+        assert side=={'paper-reproduce','paper--model-component-notes'}
+        for x in codex['entries']:
+            name=Path(x['entry']).parent.name
+            text=Path(x['entry']).read_text(encoding='utf-8')
+            assert ('不属于八个阶段' in text)==(name in side) and ('下令开始后才启动业务阶段' in text)==(name not in side),name
+        stage_rules=(PACKAGE/'阶段控制约定.md').read_text(encoding='utf-8')
+        assert '流程外工作约定.md' in stage_rules and '组件库独立于工作流' in stage_rules
+        assert '| 补习记录 |' in (PACKAGE/'workflow搭建组件/01-对齐当前状态/临时成果约定.md').read_text(encoding='utf-8')
+        assert '续跑入口' in (PACKAGE/'workflow搭建组件/流程外-复现/Skill草稿/paper-reproduce/SKILL.md').read_text(encoding='utf-8')
+        # The component library is independent of the workflow, not out-of-stage work tracked in task state.
+        assert '组件库独立于论文工作流' in (PACKAGE/'workflow搭建组件/组件库笔记/Skill草稿/paper--model-component-notes/SKILL.md').read_text(encoding='utf-8')
         workspace=root/'workspace'
         init=[sys.executable,str(scripts/'init_workspace.py'),'--workspace',str(workspace),'--vault',str(root/'vault')]
         subprocess.run(init,check=True,capture_output=True)
@@ -74,9 +101,18 @@ def main():
         assert '尚未开始' in (workspace/'当前任务.md').read_text(encoding='utf-8')
         assert '任务标识：无' in (workspace/'当前任务.md').read_text(encoding='utf-8')
         assert '当前任务临时限制：无' in (workspace/'行为规则.md').read_text(encoding='utf-8')
+        # Layered state: current entry, task list and monthly log directory exist from the start.
+        assert '活跃文献：无' in (workspace/'当前任务.md').read_text(encoding='utf-8')
+        # Tiered saves: no per-save receipt in the current entry; the state-save checklist is self-contained.
+        assert '最近保存结果' not in (workspace/'当前任务.md').read_text(encoding='utf-8')
+        rules=(PACKAGE/'workflow搭建组件/01-对齐当前状态/状态约定.md').read_text(encoding='utf-8')
+        assert '**状态保存**' in rules and '| 待补保存 |' in rules and '最近保存结果' not in rules
+        assert '## 状态保存清单' in (PACKAGE/'workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md').read_text(encoding='utf-8')
+        assert '| 任务标识 | 目标 | 状态 | 任务索引 | 最近快照 |' in (workspace/'任务成果/任务列表.md').read_text(encoding='utf-8')
+        assert (workspace/'日志').is_dir() and (workspace/'归档记录').is_dir()
         assert subprocess.run(init,capture_output=True).returncode!=0
         assert all(hashlib.sha256(p.read_bytes()).hexdigest()==h for p,h in before.items())
-    print(f'Passed: {len(manifest["files"])} hashes and local links; install, conflict protection, backup/replace, empty workspace, no overwrite.')
+    print(f'Passed: {len(manifest["files"])} hashes and local links; DSH/Codex install of 12 entries (2 side skills), conflict protection, backup/replace, empty workspace, no overwrite.')
 
 if __name__=='__main__':
     main()
