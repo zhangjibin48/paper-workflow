@@ -1,5 +1,5 @@
 {
- "version": "1.9.1",
+ "version": "1.9.2",
  "skills": [
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-align-state/SKILL.md",
   "workflow搭建组件/01-对齐当前状态/Skill草稿/paper-update-state/SKILL.md",
@@ -191,7 +191,7 @@
   },
   {
    "path": "workflow搭建组件/组件库笔记/Skill草稿/paper--model-component-notes/SKILL.md",
-   "sha256": "fbc584fc9de5b9ffc8250619720b6d03f0e35a3a38d7b011a6572526c57b2e01"
+   "sha256": "479db6f88ae85194e5a47e8ec41fdfd93cf7038d76973fb7fa45d59e87755842"
   },
   {
    "path": "workflow搭建组件/组件库笔记/Skill草稿/paper--model-component-notes/卡片模板.md",
