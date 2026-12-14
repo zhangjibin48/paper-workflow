@@ -47,6 +47,12 @@ def main():
     manifest=verify()
     archive=(PACKAGE/'workflow搭建组件/08-归档与关系图/归档约定.md').read_text(encoding='utf-8')
     assert all(s in archive for s in ('关系图/方法沿革.canvas','关系图/问题与方法相似.canvas','论文写作/写作范例/','「无写作范例」','「无关系」'))
+    # Category growth control: one registry page, candidates become collections on the second archived paper.
+    stage6=PACKAGE/'workflow搭建组件/06-分类，积累写作范例'
+    classify=(stage6/'内容分类约定.md').read_text(encoding='utf-8')
+    assert '`文献导航/类别总表.md`' in archive and '转正' in archive
+    assert all(s in classify for s in ('## 类别总表','**候选**','**转正**','## 类别整理','方法最多归 3 类'))
+    assert '类别总表' in (stage6/'Skill草稿/paper-classify-content/SKILL.md').read_text(encoding='utf-8')
     declared={(PACKAGE/item['path']).resolve() for item in manifest['files']}
     for item in manifest['files']:
         path=PACKAGE/item['path']
